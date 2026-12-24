@@ -526,5 +526,24 @@ footer{margin-top:42px;text-align:center}
   }
 })();
 </script>
+
+<script>
+/* Click tracking: aggregate counts only, no cookies/personal data */
+(function(){
+  var NS='cj-universe-7f3k9';
+  function hit(key){try{fetch('https://abacus.jasoncameron.dev/hit/'+NS+'/'+key,{mode:'cors',cache:'no-store',keepalive:true}).catch(function(){});}catch(e){}}
+  function today(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+  try{
+    if(!sessionStorage.getItem('cj_visit')){sessionStorage.setItem('cj_visit','1');hit('visits');hit('visits--'+today());}
+  }catch(e){hit('visits');}
+  document.addEventListener('click',function(e){
+    var card=e.target.closest?e.target.closest('a.card[data-name]'):null;
+    if(!card)return;
+    var slug=(card.getAttribute('data-name')||'unknown').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    hit('click-'+slug);
+    hit('click-'+slug+'--'+today());
+  },true);
+})();
+</script>
 </body>
 </html>
